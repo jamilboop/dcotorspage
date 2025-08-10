@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Portal — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="background">
+    <div class="bg-gradient"></div>
+    <div class="bg-blur"></div>
+  </div>
+
+  <main class="centered">
+    <section id="dashboard" class="dashboard">
+      <div class="topbar">
+        <div class="brand">
+          <img src="./logo.svg" alt="MediPro Logo" class="logo" />
+          <div class="brand-text">
+            <h1>Welcome, <span id="doctorName">Doctor</span></h1>
+            <p>Here is your day at a glance</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+            <span class="icon-moon" aria-hidden="true"></span>
+          </button>
+          <button class="primary" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card stat">
+          <div class="label">Appointments today</div>
+          <div class="value" id="appointmentsToday">—</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Patients waiting</div>
+          <div class="value" id="patientsWaiting">—</div>
+        </div>
+        <div class="card stat">
+          <div class="label">Avg. satisfaction</div>
+          <div class="value" id="avgSatisfaction">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="topbar" style="margin-bottom:8px;">
+          <h2 style="margin:0">Upcoming schedule</h2>
+          <div class="actions">
+            <button class="icon-button" id="quickNew" title="New appointment">＋</button>
+            <button class="icon-button" id="quickMessage" title="Secure message">✉</button>
+            <button class="icon-button" id="quickSync" title="Sync EHR">⟳</button>
+          </div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Patient</th>
+              <th>Reason</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="upcomingTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

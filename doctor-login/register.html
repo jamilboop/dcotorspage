@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Portal — Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="background">
+    <div class="bg-gradient"></div>
+    <div class="bg-blur"></div>
+  </div>
+
+  <main class="centered">
+    <section class="auth-card page-split" aria-labelledby="register-title">
+      <div class="hero">
+        <div class="hero-content">
+          <img src="./logo.svg" alt="MediPro Logo" class="logo" />
+          <h2>Caring for those who care</h2>
+          <p>Create your doctor account to manage your schedule, patients, and secure messages — all in one place.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="brand">
+          <div class="brand-text">
+            <h1 id="register-title">Create your account</h1>
+            <p>Join MediPro and streamline your practice</p>
+          </div>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+            <span class="icon-moon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <form id="registerForm" class="form" novalidate>
+          <div class="form-row">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Dr. Jane Doe" required />
+            <small class="error" data-error-for="name"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Work Email</label>
+            <input id="email" name="email" type="email" placeholder="doctor@hospital.com" required />
+            <small class="error" data-error-for="email"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="At least 6 characters" required />
+            <small class="error" data-error-for="password"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="specialization">Specialization</label>
+            <input id="specialization" name="specialization" type="text" placeholder="Cardiology" required />
+            <small class="error" data-error-for="specialization"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="license">Medical License Number</label>
+            <input id="license" name="license" type="text" placeholder="e.g., MD-123456" required />
+            <small class="error" data-error-for="license"></small>
+          </div>
+
+          <div class="form-meta">
+            <label class="checkbox">
+              <input type="checkbox" name="agree" id="agree" />
+              <span>I agree to the <a href="./terms.html" target="_blank">Terms</a> and <a href="./privacy.html" target="_blank">Privacy Policy</a></span>
+            </label>
+            <small class="error" data-error-for="agree"></small>
+          </div>
+
+          <button type="submit" class="primary">Create account</button>
+
+          <p class="muted center">Already have an account? <a href="./index.html">Sign in</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

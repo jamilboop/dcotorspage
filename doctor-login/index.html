@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Portal — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="background">
+    <div class="bg-gradient"></div>
+    <div class="bg-blur"></div>
+  </div>
+
+  <main class="centered">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="brand">
+        <img src="./logo.svg" alt="MediPro Logo" class="logo" />
+        <div class="brand-text">
+          <h1 id="login-title">MediPro</h1>
+          <p>Doctor Portal</p>
+        </div>
+        <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <span class="icon-moon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <form id="loginForm" class="form" novalidate>
+        <div class="form-row">
+          <label for="email">Work Email</label>
+          <input id="email" name="email" type="email" placeholder="doctor@hospital.com" autocomplete="username" required />
+          <small class="error" data-error-for="email"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" class="icon-button" id="togglePassword" aria-label="Show password" title="Show/Hide password">
+              <span class="icon-eye" aria-hidden="true"></span>
+            </button>
+          </div>
+          <small class="error" data-error-for="password"></small>
+        </div>
+
+        <div class="form-meta">
+          <label class="checkbox">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="link-button" id="forgotPasswordBtn">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="primary" id="loginBtn">Sign in</button>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="social-row">
+          <button type="button" class="social google" id="googleBtn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+            <span>Continue with Google</span>
+          </button>
+          <button type="button" class="social apple" id="appleBtn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" />
+            <span>Sign in with Apple</span>
+          </button>
+        </div>
+
+        <p class="muted center">
+          New to MediPro?
+          <a href="./register.html" id="createAccountLink">Create an account</a>
+        </p>
+      </form>
+
+      <footer class="footer">
+        <a href="./terms.html">Terms</a>
+        <span>·</span>
+        <a href="./privacy.html">Privacy</a>
+        <span>·</span>
+        <button type="button" class="link-button" id="contactSupportBtn">Contact support</button>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal" id="resetModal" aria-hidden="true" role="dialog" aria-labelledby="resetTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="resetTitle">Reset password</h2>
+        <button class="icon-button" data-close-modal aria-label="Close">
+          <span class="icon-close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <form id="resetForm" class="form" novalidate>
+        <div class="form-row">
+          <label for="resetEmail">Work Email</label>
+          <input id="resetEmail" type="email" placeholder="doctor@hospital.com" required />
+          <small class="error" data-error-for="resetEmail"></small>
+        </div>
+        <button type="submit" class="primary">Send reset link</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
