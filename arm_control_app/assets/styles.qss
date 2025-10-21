@@ -1,0 +1,55 @@
+/* Dark Futuristic Theme */
+
+* {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+
+QWidget {
+  background: #0e0f13;
+  color: #e6e8ef;
+}
+
+QGroupBox {
+  border: 1px solid #252836;
+  border-radius: 8px;
+  margin-top: 12px;
+  padding: 8px 12px 12px 12px;
+}
+QGroupBox::title {
+  subcontrol-origin: margin;
+  subcontrol-position: top left;
+  padding: 0px 4px;
+  color: #8aa1ff;
+}
+
+QPushButton {
+  background-color: #1b1d2a;
+  border: 1px solid #2c3043;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+QPushButton:hover { background-color: #232636; }
+QPushButton:pressed { background-color: #151724; }
+
+QComboBox, QLineEdit, QSpinBox, QListWidget {
+  background-color: #12131a;
+  border: 1px solid #2c3043;
+  padding: 4px 6px;
+  border-radius: 6px;
+  selection-background-color: #3b3f5a;
+}
+
+QSlider::groove:horizontal {
+  height: 6px;
+  background: #1a1b23;
+  border-radius: 3px;
+}
+QSlider::handle:horizontal {
+  background: #8aa1ff;
+  width: 14px;
+  margin: -6px 0;
+  border-radius: 7px;
+}
+QSlider::sub-page:horizontal { background: #3b4cc4; }
+QSlider::add-page:horizontal { background: #0f1122; }
